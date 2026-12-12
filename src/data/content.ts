@@ -46,7 +46,7 @@ export const programs = [
   {
     title: 'Akuna Capital Options 201',
     date: 'October 2026',
-    description: 'Joined a cohort of 70 for a virtual course on options pricing, volatility, and trading.',
+    description: 'Accepted into a cohort of 70 for a virtual course on options pricing, volatility, and trading.',
   },
   {
     title: 'Jane Street Mystery Planet',
