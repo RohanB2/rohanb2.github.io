@@ -141,7 +141,7 @@ export default function Design() {
     <div>
       <h2 style={{ fontSize: '2rem', marginBottom: '3rem', fontWeight: 700 }}>Graphic Design</h2>
       
-      <div ref={gridRef} className="design-grid">
+      <div ref={gridRef} className="design-grid content-details">
         {designs.map((design, index) => (
           <div 
             key={design.id} 

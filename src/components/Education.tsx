@@ -2,22 +2,22 @@ import { education } from '../data/content'
 
 export default function Education() {
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', minHeight: 'calc(100vh - 12rem)' }}>
-      <div style={{ marginTop: 'auto', marginBottom: 'auto' }}>
-        <h2 style={{ fontSize: '2rem', marginBottom: '3rem', fontWeight: 700 }}>Education</h2>
-      
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
-        {education.map((item, index) => (
-          <div key={index} className="content-item" style={{ marginBottom: 0 }}>
-            <h3 className="content-title" style={{ marginBottom: '0.25rem' }}>{item.institution}</h3>
-            <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '1rem' }}>
-              {item.degree}
-            </div>
-            <p className="content-desc" style={{ whiteSpace: 'pre-line' }} dangerouslySetInnerHTML={{ __html: item.description }} />
+    <section className="portfolio-section">
+      <h2>Education</h2>
+      {education.map((school) => (
+        <article key={school.institution} className="content-item">
+          <h3 className="content-title">{school.institution}</h3>
+          <div className="content-details">
+            <p>{school.degree}{school.gpa && ` · GPA ${school.gpa}`}</p>
+            <h4>Coursework</h4>
+            <ul className="content-desc">
+              {school.courses.map((course) => <li key={course}>{course}</li>)}
+            </ul>
+            <h4>{school.activitiesLabel}</h4>
+            <p className="content-desc">{school.activities}</p>
           </div>
-        ))}
-      </div>
-      </div>
-    </div>
+        </article>
+      ))}
+    </section>
   )
 }

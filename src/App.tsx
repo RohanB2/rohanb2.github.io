@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { play } from 'cuelume'
 
 import About from './components/About'
+import Highlights from './components/Highlights'
 import Education from './components/Education'
 import Work from './components/Work'
 import Projects from './components/Projects'
@@ -14,7 +15,7 @@ import { AnimatedGithubIcon, AnimatedLinkedinIcon, ThemeToggle } from './compone
 
 function App() {
   const [theme, setTheme] = useState<'light' | 'dark'>('dark')
-  const [activeSection, setActiveSection] = useState<'about' | 'education' | 'work' | 'projects' | 'design' | 'contact'>('about')
+  const [activeSection, setActiveSection] = useState<'about' | 'education' | 'work' | 'projects' | 'design' | 'highlights' | 'contact'>('about')
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
@@ -31,6 +32,7 @@ function App() {
     { id: 'work', label: 'Work' },
     { id: 'projects', label: 'Projects' },
     { id: 'design', label: 'Design' },
+    { id: 'highlights', label: 'Highlights' },
     { id: 'contact', label: 'Contact' },
   ] as const
 
@@ -93,6 +95,7 @@ function App() {
             {activeSection === 'work' && <Work />}
             {activeSection === 'projects' && <Projects />}
             {activeSection === 'design' && <Design />}
+            {activeSection === 'highlights' && <Highlights />}
             {activeSection === 'contact' && <Contact />}
           </motion.div>
         </AnimatePresence>

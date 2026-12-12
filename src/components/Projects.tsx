@@ -1,4 +1,4 @@
-import { projects } from '../data/content'
+import { projects, skills } from '../data/content'
 
 export default function Projects() {
   return (
@@ -9,23 +9,33 @@ export default function Projects() {
       <div>
         {projects.map((project, index) => (
           <div key={index} className="content-item">
-            <div className="content-meta">{project.tech.join(' · ')}</div>
-            <h3 className="content-title" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-              {project.title}
-              <div style={{ display: 'flex', gap: '0.5rem' }}>
-                {project.github && project.github !== '#' && (
-                  <a href={project.github} target="_blank" rel="noreferrer" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-tertiary)', textDecoration: 'underline', textDecorationColor: 'transparent', transition: 'text-decoration-color 0.2s' }} onMouseOver={(e) => e.currentTarget.style.textDecorationColor = 'currentColor'} onMouseOut={(e) => e.currentTarget.style.textDecorationColor = 'transparent'}>View Repo ↗</a>
-                )}
-                {project.demo && project.demo !== '#' && (
-                  <a href={project.demo} target="_blank" rel="noreferrer" style={{ fontSize: '0.875rem', fontWeight: 500, color: 'var(--text-tertiary)', textDecoration: 'underline', textDecorationColor: 'transparent', transition: 'text-decoration-color 0.2s' }} onMouseOver={(e) => e.currentTarget.style.textDecorationColor = 'currentColor'} onMouseOut={(e) => e.currentTarget.style.textDecorationColor = 'transparent'}>Demo ↗</a>
-                )}
-              </div>
-            </h3>
-            <div className="content-separator"></div>
-            <p className="content-desc" style={{ whiteSpace: 'pre-line' }} dangerouslySetInnerHTML={{ __html: project.description }} />
+            <h3 className="content-title">{project.title}</h3>
+            <div className="content-details">
+              <p className="content-meta">{project.tech.join(' · ')}</p>
+              <ul className="content-desc">
+                {project.description.map((point) => <li key={point}>{point}</li>)}
+              </ul>
+              {(project.github || project.demo) && (
+                <div className="project-links">
+                  {project.github && <a href={project.github} target="_blank" rel="noreferrer">Code ↗</a>}
+                  {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Dashboard ↗</a>}
+                </div>
+              )}
             </div>
+          </div>
         ))}
       </div>
+      <section>
+        <h3 className="content-title">Technical skills</h3>
+        <dl className="content-details content-desc">
+          {skills.map(([label, items]) => (
+            <div key={label} style={{ marginBottom: '0.75rem' }}>
+              <dt><strong>{label}</strong></dt>
+              <dd style={{ margin: 0 }}>{items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
       </div>
     </div>
   )

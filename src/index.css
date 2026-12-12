@@ -173,11 +173,17 @@ a {
   letter-spacing: 0.05em;
 }
 
-.content-separator {
-  width: 2rem;
-  height: 2px;
-  background-color: var(--border-color);
-  margin: 1rem 0;
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.project-links a:hover, .project-links a:focus-visible {
+  text-decoration: underline;
 }
 
 .content-desc {
@@ -249,4 +255,28 @@ a {
 
 .design-item:hover .design-overlay {
   opacity: 1;
+}
+
+.portfolio-section > h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 3rem;
+}
+
+.content-details {
+  border-inline-start: 1px solid var(--border-color);
+  margin-top: 0.75rem;
+  padding-inline-start: clamp(0.875rem, 2vw, 1.5rem);
+}
+
+.content-details h4 {
+  margin: 1.25rem 0 0.4rem;
+}
+
+.content-details ul {
+  padding-inline-start: 1.25rem;
+}
+
+.content-details li + li {
+  margin-top: 0.25rem;
 }
